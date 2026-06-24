@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antoine Badedji | Portfolio</title>
+    <!-- Liens CSS pour le thème moderne et icônes -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a192f;
+            --bg-secondary: #112240;
+            --bg-tertiary: #233554;
+            --text-main: #ccd6f6;
+            --text-muted: #8892b0;
+            --accent-blue: #64ffda;
+            --accent-tech: #0073e6;
+            --glow-shadow: 0 0 15px rgba(100, 255, 218, 0.3);
+            --matrix-glow: 0 0 10px rgba(0, 115, 230, 0.5);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Consolas', 'Courier New', Monaco, 'Segoe UI', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            line-height: 1.6;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Effet de fond de grille informatique style Cyber */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: linear-gradient(rgba(10, 25, 47, 0.92), rgba(10, 25, 47, 0.95)),
+                        radial-gradient(circle at 50% 50%, rgba(0, 115, 230, 0.08), transparent 60%),
+                        linear-gradient(90deg, rgba(0, 115, 230, 0.03) 1px, transparent 1px),
+                        linear-gradient(0deg, rgba(0, 115, 230, 0.03) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 30px 30px, 30px 30px;
+            z-index: -1;
+        }
+
+        /* Barre de navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(10, 25, 47, 0.85);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 2px solid rgba(0, 115, 230, 0.3);
+            box-shadow: var(--matrix-glow);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 2rem;
+        }
+
+        .logo-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+        }
+
+        .nav-logo-img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid var(--accent-blue);
+            box-shadow: var(--glow-shadow);
+            object-fit: cover;
+            background-color: #fff;
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--accent-blue);
+            font-family: monospace;
+            background-color: var(--bg-secondary);
+            border: 1px solid rgba(100, 255, 218, 0.3);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1rem;
+        }
+
+        nav a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-family: monospace;
+            background-color: var(--bg-secondary);
+            border: 1px solid rgba(0, 115, 230, 0.4);
+            padding: 0.5rem 1.2rem;
+            border-radius: 25px; /* Cases rondes boutons */
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        nav a:hover {
+            color: var(--bg-primary);
+            background-color: var(--accent-blue);
+            border-color: var(--accent-blue);
+            box-shadow: var(--glow-shadow);
+            transform: translateY(-2px);
+        }
+
+        /* Sections */
+        section {
+            padding: 6rem 2rem 4rem 2rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: var(--text-main);
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border-bottom: 2px solid var(--accent-tech);
+            padding-bottom: 0.5rem;
+            font-family: monospace;
+            text-shadow: var(--matrix-glow);
+        }
+
+        .section-title i {
+            color: var(--accent-blue);
+        }
+
+        /* Accueil / Présentation */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-top: 6rem;
+        }
+
+        .hero-welcome {
+            color: var(--accent-blue);
+            font-family: monospace;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .hero-header-block {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 12px;
+            border: 2px solid var(--accent-blue);
+            box-shadow: var(--glow-shadow);
+            object-fit: cover;
+            background-color: #fff;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            color: var(--text-main);
+            font-family: monospace;
+        }
+
+        .hero h2 {
+            font-size: 2rem;
+            color: var(--accent-blue);
+            font-family: monospace;
+            position: relative;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            max-width: 850px;
+            font-size: 1.05rem;
+            margin-bottom: 1.5rem;
+            text-align: justify;
+        }
+
+        .grid-two-cols {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background-color: var(--bg-secondary);
+            border: 1px solid rgba(0, 115, 230, 0.2);
+            padding: 1.5rem;
+            border-radius: 8px;
+            transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+            position: relative;
+        }
+
+        .card::before {
+            content: "/** DATA_NODE */";
+            position: absolute;
+            top: -10px;
+            right: 15px;
+            font-size: 0.75rem;
+            color: var(--accent-tech);
+            background-color: var(--bg-primary);
+            padding: 0 5px;
+            font-family: monospace;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-blue);
+            box-shadow: var(--matrix-glow);
+        }
+
+        .card h3 {
+            color: var(--accent-blue);
+            margin-bottom: 1rem;
+            font-size: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: monospace;
+        }
+
+        /* Badges de compétences et listes puces */
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .badge {
+            background-color: var(--bg-tertiary);
+            color: var(--accent-blue);
+            padding: 0.3rem 0.8rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-family: monospace;
+            border: 1px solid rgba(100, 255, 218, 0.2);
+        }
+
+        ul.bullets {
+            list-style-type: none;
+        }
+
+        ul.bullets li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-muted);
+        }
+
+        ul.bullets li::before {
+            content: ">>";
+            position: absolute;
+            left: 0;
+            color: var(--accent-blue);
+            font-family: monospace;
+            font-weight: bold;
+        }
+
+        /* Projets & SAÉ */
+        .project-block {
+            background-color: var(--bg-secondary);
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            border: 1px solid rgba(0, 115, 230, 0.2);
+            border-left: 5px solid var(--accent-blue);
+            position: relative;
+        }
+
+        .project-block::after {
+            content: "ONLINE";
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 0.7rem;
+            font-family: monospace;
+            color: var(--accent-blue);
+            border: 1px solid var(--accent-blue);
+            padding: 1px 4px;
+            border-radius: 3px;
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px dashed var(--bg-tertiary);
+            padding-bottom: 1rem;
+        }
+
+        .project-title h3 {
+            font-size: 1.4rem;
+            color: var(--text-main);
+            font-family: monospace;
+        }
+
+        .project-title span {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-family: monospace;
+            display: block;
+            margin-top: 0.25rem;
+        }
+
+        .btn-github {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: var(--bg-tertiary);
+            color: var(--text-main);
+            padding: 0.6rem 1.2rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-family: monospace;
+            border: 1px solid var(--accent-blue);
+            transition: background-color 0.3s, color 0.3s, box-shadow 0.3s;
+        }
+
+        .btn-github:hover {
+            background-color: var(--accent-blue);
+            color: var(--bg-primary);
+            box-shadow: var(--glow-shadow);
+        }
+
+        .project-subgrid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .sub-block h4 {
+            color: var(--accent-blue);
+            margin-bottom: 0.75rem;
+            font-size: 1.05rem;
+            font-family: monospace;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        /* Section Stage */
+        .stage-box {
+            background-color: var(--bg-secondary);
+            padding: 2rem;
+            border-radius: 8px;
+            border: 1px solid rgba(0, 115, 230, 0.2);
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .stage-box h3 {
+            font-family: monospace;
+        }
+
+        .stage-text {
+            color: var(--text-muted);
+            text-align: justify;
+            margin-bottom: 1.5rem;
+            font-size: 0.98rem;
+        }
+
+        /* Objectifs */
+        .timeline {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .timeline-card {
+            background-color: var(--bg-secondary);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid rgba(0, 115, 230, 0.2);
+            border-top: 4px solid var(--accent-blue);
+        }
+
+        .timeline-card h4 {
+            color: var(--text-main);
+            margin-bottom: 0.75rem;
+            font-family: monospace;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2.5rem;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-family: monospace;
+            border-top: 1px solid var(--bg-tertiary);
+            margin-top: 4rem;
+            background-color: rgba(10, 25, 47, 0.9);
+        }
+        .project-img {
+            max-width: 55%; /* Réduit l'image pour qu'elle prenne un peu plus de la moitié de la section */
+            height: auto;
+            border-radius: 6px;
+            border: 1px solid rgba(204, 214, 246, 0.1);
+            transition: border-color 0.3s, box-shadow 0.3s;
+            display: inline-block; /* Assure un bon comportement du centrage */
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .grid-two-cols, .project-subgrid {
+                grid-template-columns: 1fr;
+            }
+            nav ul {
+                display: none;
+            }
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            .hero-header-block {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo-wrapper">
+                <img src="6171db95-2fb0-4f66-8262-9a69a77b4902.png" alt="Logo" class="nav-logo-img">
+                <div class="logo">Antoine BADEDJI</div>
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="#presentation">Présentation</a></li>
+                    <li><a href="#competences">Compétences SAÉ</a></li>
+                    <li><a href="#stage">Expérience Pro</a></li>
+                    <li><a href="#objectifs">Objectifs</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Section Présentation -->
+    <section id="presentation" class="hero">
+        <span class="hero-welcome">Bonjour et bienvenue sur mon portfolio !</span>
+        <div class="hero-header-block">
+            <img src="6171db95-2fb0-4f66-8262-9a69a77b4902.png" alt="Antoine Badedji" class="hero-avatar">
+            <div>
+                <h1>BADEDJI Antoine</h1>
+                <h2>Étudiant en BUT Informatique</h2>
+            </div>
+        </div>
+        <p>
+            J'ai 19 ans et je suis actuellement étudiant en deuxième année à l’IUT de Villetaneuse (Université Sorbonne Paris Nord) en tant que deuxième année en BUT Informatique dans le secteur ‘Réalisations d'applications : Conception, Développement, Validation. Lors de mon année de Terminale en BAC STI2D spécialité, mon choix d’orientation s’est fait par mon intérêt envers l'informatique depuis jeune et l’orientation vers un BUT Informatique correspond à mes ambitions personnelles. Dans le cadre de ma formation en BUT Informatique à l’Université Sorbonne Paris Nord, j’ai eu l’opportunité d’effectuer un stage de 8 semaines au sein de l’entreprise Nesri Discount, situé à Paris 20e. Ce stage représentait une étape importante de mon apprentissage car il s’agissait de ma première véritable expérience en entreprise dans le domaine de l’informatique et de parcourir mes ambitions étant d’aller assez loin dans mes études et intégrer le monde professionnel de l’Informatique avec toutes les compétences requises pour ce secteur.
+        </p>
+
+        <div class="grid-two-cols">
+            <div class="card">
+                <h3><i class="fas fa-code-branch"></i> Pourquoi l’informatique</h3>
+                <p style="color: var(--text-muted); text-align: justify;">
+                    Lors de mon année de Terminale, une question m’était posée étant de savoir quel parcours aimerais-je faire plus tard. N’ayant pas assez réfléchi à ce sujet, le conseil des proches plus âgés était de faire ce qui me plaisait. Ayant toujours aimé utiliser un ordinateur, savoir paramétrer mes occupations à ma façon et autres, l’idée m’est venu de faire un parcours informatique tout en restant sur mes capacités au fil des années. C’est de là que m’est venue la formation de BUT Informatique. Pour ce qui est de mon projet professionnel, mon avenir précis reste encore à ce jour assez flou dans le cadre d’un domaine spécifique que je voudrais atteindre en dehors de l’intégration dans le monde de l’informatique. Néanmoins, un domaine qui pourrait me correspondre pour l’avenir serait de me spécialiser dans le développement back-end car c’est un domaine que j'ai beaucoup travaillé durant mes 2 années et c’est également celui qui me plait le plus à l’heure d’aujourd’hui.
+                </p>
+            </div>
+            <div class="card">
+                <h3><i class="fas fa-terminal"></i> Qualités personnelles acquises</h3>
+                <p style="color: var(--text-muted); text-align: justify;">
+                    Pour ce qui est des qualités personnelles acquises, certaines ont beaucoup changé notamment grâce à ma période de stage fin Janvier. Tout d’abord, mon autonomie s’est grandement amélioré durant ma période de stage, être dans un milieu à enjeu et devoir effectuer des tâches effectués individuellement par le gérant m’a permis de grandement m’adapter aux situations assez compliquées auxquelles j’étais amené ce qui a également amélioré ma persévérance dans un tâche compliqué à faire. Pousser à chercher tout type de documentation à partir d’un sujet (un langage de programmation, une ligne de code….) m’a permis de ne pas rester figé sur une tâche pendant une longue période. En bilan, cette année universitaire 2025-2026 aura été marquée par une très forte progression, tant sur le plan humain que technique. j’ai gagné en autonomie dans mon travail.contrairement à l’année précédente tout en améliorant la compréhension au développement backend qui n’a pas été une tâche facile lors de mes débuts en BUT 1.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Compétences SAÉ -->
+    <section id="competences">
+        <h2 class="section-title"><i class="fas fa-network-wired"></i> 2. Bilan des Compétences (Projets SAE - BUT 2)</h2>
+        
+        <!-- SAÉ 1 -->
+        <div class="project-block">
+            <div class="project-header">
+                <div class="project-title">
+                    <h3>Système de Supervision et de Diffusion Sonore</h3>
+                    <span>SAE 3.01 — Semestre 3</span>
+                </div>
+                <a href="https://github.com/BADEDJIAntoine/SAE-3.01" target="_blank" class="btn-github">
+                    <i class="fab fa-github"></i> Dépôt GitHub
+                </a>
+            </div>
+            <p style="margin-bottom: 1rem;">
+                <strong>Objectif :</strong> La SAE3.01 consiste en le fait que dans beaucoup d’organisations, il faut assurer une diffusion musicale continue, avec insertion de messages publicitaires et possibilité de lancer des messages urgents. L’enjeu est de garantir la continuité de service : même en cas de coupure réseau, il doit toujours y avoir de la musique qui joue.
+            </p>
+            
+            <div class="project-subgrid">
+                <div class="sub-block">
+                    <h4><i class="fas fa-tasks"></i> Mes Missions principales</h4>
+                    <ul class="bullets">
+                        <li>Lors de cette SAE, mes missions étaient assez diversifiées, la première étant de concevoir entièrement la base de données du projet en réalisant le modèle entité-association, le schéma relationnel ainsi que le script SQL, une modélisation établie à partir des User Stories afin de définir une base de données complète dans le but de faciliter les étapes ultérieures de développement et d’implémentation du code.</li>
+                        <li>Ensuite, j’ai été en charge de mettre en place le système de Logs de bout en bout (incluant le Controller, le DAO, le Service et le template) en développant un service de journalisation performant qui permet d'enregistrer précisément toutes les actions système de l’application.</li>
+                        <li>Enfin, j’ai travaillé sur la création de la planification hebdomadaire en concevant et en intégrant la table Planification dans la base de données afin de lier efficacement les lecteurs, les playlists et les plages horaires hebdomadaires pour le lecteur.</li>
+                        <li>Pour ce qui est des missions secondaires, il fallait que je m'occupe de la mise en place des outils collaboratifs en créant le Google Drive réparti par compétence ainsi que le dépôt GitHub pour y héberger le site du projet.</li>
+                        <li>Enfin, j'ai été chargé d'assurer le suivi technique à travers l'identification et la correction fine de toutes les erreurs rencontrées durant le développement, qu'il s'agiste de bugs d’affichage, de problèmes de détection ou encore d'erreurs de logique.</li>
+                    </ul>
+                </div>
+                <div class="sub-block">
+                    <h4><i class="fas fa-chart-line"></i> Compétences & Pistes</h4>
+                    <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1rem; text-align: justify;">
+                        <strong>Compétences acquises :</strong> Pour les compétences techniques, la SAE m’a permis d’améliorer mes compétences techniques sur le framework Flask, appris en cours de la S3 afin de savoir comment mettre mes méthodes à partir de l’architecture MVC et comprendre exactement le role de chaque fichier lié à une page. Enfin, travailler en équipe pendant tout un semestre m’a permis d'accroître mon travail en groupe et ma communication afin d’avancer efficacement sur le projet.
+                    </p>
+                    <p style="color: var(--text-muted); font-size: 0.95rem; text-align: justify;">
+                        <strong>Pistes d’améliorations :</strong> Pour ce qui était à améliorer pour la suite de la SAE 4.01, c'était de gérer les actions sur la page en fonction des Organisations afin de savoir quel organisation agit en temps réel on le site. De plus, il fallait que j’organise les actions liées à la Logs en les filtrant par type d’actions afin d’avoir une meilleure clarté sur il était en devoir de régler la synchronisation entre le lecteur, les playlists et la planification hebdomadaire afin de les rendre exécutable correctement.
+                    </p>
+                </div>
+            </div>
+            <div class="skills-container" style="margin-top: 1.5rem;">
+                <span class="badge">Flask</span>
+                <span class="badge">Python (MVC)</span>
+                <span class="badge">SQL</span>
+                <span class="badge">PostgreSQL</span>
+                <span class="badge">Travail d'équipe</span>
+            </div>
+            <div class="project-screenshot-wrapper">
+            <img src="image.png" alt="Interface Rythmo Tableau de Bord" class="project-img">
+        </div>
+        </div>
+        
+
+        <!-- SAÉ 2 -->
+        <div class="project-block">
+            <div class="project-header">
+                <div class="project-title">
+                    <h3>Évolution et Finalisation du Système de Supervision et de Diffusion Sonore</h3>
+                    <span>SAÉ 4.01 — Semestre 4</span>
+                </div>
+                <a href="https://github.com/TristanCollenOff/SAE-4.01" target="_blank" class="btn-github">
+                    <i class="fab fa-github"></i> Dépôt GitHub
+                </a>
+            </div>
+            <p style="margin-bottom: 1rem;">
+                <strong>Objectif :</strong> La SAE4.01 consiste en le fait de reprendre notre projet de la SAE3.01. L’objectif de ce projet était donc d’améliorer l’application web en rendant celle-ci plus robuste, lui rajouter des fonctionnalités, remodeler la manière dont celle-ci est programmée ou encore pousser plus profondément les outils et fonctionnalités déjà existants. Pour synthétiser il fallait optimiser l’application tant sur la technicité que sur l’expérience utilisateur de celle-ci. J’ai donc choisi de garder le même groupe et de continuer le projet afin de l’améliorer au maximum.
+            </p>
+            
+            <div class="project-subgrid">
+                <div class="sub-block">
+                    <h4><i class="fas fa-tasks"></i> Mes Missions principales</h4>
+                    <ul class="bullets">
+                        <li>Lors de cette SAE, mes missions étaient assez diversifiées, la première étant de retravailler avec mon équipe la base de données de la SAE3.01 afin de la rendre plus robuste, optimisée et efficace pour ce que demande l’application.</li>
+                        <li>Ensuite, j’ai été en charge de retravailler le système de Logs en l’adaptant avec la nouvelle base de donnée afin de la rendre plus clair, plus détaillé grâce au système de types d'événement (“Infos”, “Avertissements”, Erreurs”), pouvoir filtrer les types d'événements afin de mieux se retrouver et pouvoir exporter ces types d'événements via un fichier CSV capable de s'exécuter via Excel en bas de la page Logs.</li>
+                        <li>Enfin, j’ai retravaillé sur la planification hebdomadaire des playlists du lecteur en l’adaptant également avec la nouvelle base de donnée afin qu’elle puisse enfin être liée au bon lecteur (de notre projet, nous utilisons une rasberry) et qu’on puisse choisir la playlist qu’on aimerait lancer lors de notre planification.</li>
+                        <li>Pour ce qui est des missions secondaires, il fallait que j’étudie et analyse les projets des autres groupes Neptune afin d’y mettre un analyse critique sur la logique de leurs codes et la base de données effectuée. Enfin j’ai été chargée de faire une synthèse sur notre choix de projet auquel nous avons décidé lors de cette SAE.</li>
+                    </ul>
+                </div>
+                <div class="sub-block">
+                    <h4><i class="fas fa-chart-line"></i> Compétences & Pistes</h4>
+                    <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1rem; text-align: justify;">
+                        <strong>Compétences acquises :</strong> Pour les compétences techniques, la SAE m’a permis d’améliorer mes compétences techniques sur la base de donnée en étant comment la rendre plus optimal et efficace au projet mais également m’a permis d'accroître mes compétences sur le backend d’une application afin de comprendre exactement comment adapter mes anciens codes avec une nouvelle base de données. Enfin, travailler globalement à partir d’un Github m’a permis d’organiser mon travail en fonction de mon groupe et de savoir où nous sommes dans l’avancement du projet.
+                    </p>
+                    <p style="color: var(--text-muted); font-size: 0.95rem; text-align: justify;">
+                        <strong>Pistes d’améliorations :</strong> Pour ce qui est à améliorer pour un éventuelle futur projet de groupe, je dirais que je devais gérer un maximum mon temps afin de ne pas me retrouver débordé de tâches dans un même instant. De plus, je n’ai pas pu aller au delà de mes idées par manque de temps ce qui m’a empêché d’ajouter une plus value à certaines tâches
+                    </p>
+                </div>
+            </div>
+            <div class="skills-container" style="margin-top: 1.5rem;">
+                <span class="badge">Git / GitHub</span>
+                <span class="badge">Back-End Architecture</span>
+                <span class="badge">Flask</span>
+                <span class="badge">SQL</span>
+                <span class="badge">Travail d'équipe</span>
+            </div>
+            <div class="project-screenshot-wrapper">
+            <img src="image52.png" alt="Interface Logs" class="project-img">
+        </div>
+        </div>
+    </section>
+
+    <!-- Section Bilan de Stage -->
+    <section id="stage">
+        <h2 class="section-title"><i class="fas fa-server"></i> 3. Bilan du stage</h2>
+        <div class="stage-box">
+            <h3 style="color: var(--accent-blue); margin-bottom: 1rem; font-size: 1.3rem;">Développeur Intégrateur Web — Nesri DISCOUNT (Paris 20e)</h3>
+            <p class="stage-text">
+                Lors de mes premiers jours de stage dans l’entreprise Nesri DISCOUNT, mon équipe et moi sommes chargés de récupérer les derniers produits pas encore ajoutés sur Shopify à partir de l’ancien site tout en fournissant les descriptions, les prix, les images et le type de chaque produit. Chaque produit ajouté et finalisé doit être ensuite noté dans un document individuel par jour devant être ensuite envoyé à notre maître de stage, M. NESRI, afin de se retrouver sur le nombre de produits marquants sur Shopify. Une fois le portage des produits de l’ancien site web vers le nouveau site web terminé, je suis chargé de la création du catalogue du site web. L’objectif est de proposer un catalogue fourni et précis afin que la clientèle puisse trouver également le type de produit exact qu’il recherche. De plus, chaque catalogue de produit doit disposer d’une option de filtre selon chaque prix donné et selon la marque exacte recherchée. Une fois les missions finalisées sur le nouveau site public de Nesri DISCOUNT, je suis chargé de la création des pages Web Dépannage du nouveau site professionnel, Nesri DISCOUNT PRO. un objectif clair : garder la même identité que le site professionnel. Les langages de programmations utilisés sont principalement le HTML, CSS et JavaScript pour la création de cette page. Le principale sujet de cette page Devis permet aux organismes concernés d’évaluer une demande d’aide, de prise en charge ou de remboursement, sur la base d’un document clair et détaillé. Enfin, après avoir terminé la page Devis CAF, je me suis alors occupé de la page Dépannage SAV du site professionnel Nesri DISCOUNT PRO. Cette page est l'identité de Nesri DISCOUNT qui est de privilégier la réparation lorsque c’est possible. L’objectif de l’entreprise est de prolonger la durée de vie de chaque appareil afin d’éviter un remplacement inutile et limiter les déchets. De plus, le principe de cette page de formulaire est qu’elle soit un formulaire multi-pages. Ce design permet de gagner en clarté en comprenant chaque étape à remplir pour que ce formulaire puisse être valide et captive le client à valider chaque page en cliquant sur ‘Continuer’. Les langages de programmation utilisés ont été également le HTML, CSS et JavaScript pour la création de cette page. J’ai utilisé type=”button” pour le bouton Continuer afin qu’il indique au navigateur de ne pas recharger la page permettant une transition fluide.
+            </p>
+            <p class="stage-text">
+                Pour mon bilan de stage chez Nesri Discount, j'ai choisi de mettre en avant la <strong>Compétence 1 : Réaliser un développement d'application</strong> car cette expérience a marqué un tournant dans mon parcours de développeur. J'ai été chargé de concevoir et d'intégrer des éléments fonctionnels directement sur un site e-commerce en cours de création, tout en devant accroître mes compétences de manière autonome dans un monde professionnel que je n’avais jamais expertisé. Avant de commencer, je n’avais en effet aucune connaissance de la plateforme Shopify. J’ai pourtant rapidement appris à naviguer dans le back-office pour modifier, ajouter ou supprimer des produits, avant de passer à des tâches de développement plus poussées comme la création du catalogue, l'intégration de filtres dynamiques et le développement en HTML, CSS et JavaScript de formulaires multipages pour les sections Devis et SAV.
+            </p>
+            <p class="stage-text">
+                Également, j'ai choisi d'illustrer la <strong>Compétence 6 : Travailler dans une équipe informatique</strong> car, s'agissant de mon tout premier stage, je me devais d'être capable de m’adapter à un environnement professionnel avec un enjeu majeur : celui de publier un bon site e-commerce. L’accueil de l’entreprise, qui m'a fourni un guide pour savoir comment se passe le développement à partir de Shopify m'a permis de me plonger directement dans le projet sans long temps d’adaptation. Au fil des semaines, j'ai énormément gagné en autonomie : si je sollicitais régulièrement le maître de stage au début, j’ai vite pris le réflexe de chercher minutieusement mes propres solutions dans la documentation technique avant de demander de l'aide. Enfin, bien que mes tâches de programmation aient parfois été individuelles, l’entraide et la communication avec mon équipe de développement ont été très importantes, ce qui nous a permis de gérer efficacement le projet.
+            </p>
+            <div class="skills-container">
+                <span class="badge">HTML5</span>
+                <span class="badge">CSS3</span>
+                <span class="badge">JavaScript</span>
+                <span class="badge">Shopify Back-Office</span>
+                <span class="badge">Formulaires Multi-pages</span>
+                <span class="badge">E-commerce UI</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Objectifs -->
+    <section id="objectifs" style="margin-bottom: 4rem;">
+        <h2 class="section-title"><i class="fas fa-crosshairs"></i> 4.Objectifs</h2>
+        <div class="timeline">
+            <div class="timeline-card">
+                <h4><i class="fas fa-angle-double-right" style="color: var(--accent-blue);"></i> À court terme</h4>
+                <p style="color: var(--text-muted); font-size: 0.95rem; text-align: justify;">
+                    Pour ma troisième et dernière année de BUT Informatique, mon objectif est de trouver un stage de 3eme année (fin d’études) capable de totalement me former dans le monde professionnel et dans le développement backend. Je souhaite intégrer une entreprise qui me permettra de m'améliorer encore davantage, de gagner énormément en expérience et de performer sur mes compétences techniques.
+                </p>
+            </div>
+            <div class="timeline-card">
+                <h4><i class="fas fa-graduation-cap" style="color: var(--accent-blue);"></i> À moyen terme</h4>
+                <p style="color: var(--text-muted); font-size: 0.95rem; text-align: justify;">
+                    Après le Post BUT3, mon objectif est de poursuivre mes études vers un Master en Informatique alternance afin de valider un cursus complet à Bac+5.Je souhaite intégrer le pôle de développement backend/web d'une entreprise comme le secteur du e-commerce, un domaine dont j'ai déjà eu une première expérience professionnel, afin de monter en compétences Back-End en entreprise.
+                </p>
+            </div>
+            <div class="timeline-card">
+                <h4><i class="fas fa-user-gear" style="color: var(--accent-blue);"></i> À long terme</h4>
+                <p style="color: var(--text-muted); font-size: 0.95rem; text-align: justify;">
+                    D'ici 10 à 15 ans, je me projette pleinement épanoui en tant qu'informaticien du développement Back-End. C'est le domaine de l'architecture d'application et de la gestion de données qui m'intéresse le plus depuis le début de mes études et mes projets universitaires. Sur ce domaine j'espère pouvoir être un développeur efficace et optimal pour le monde professionnel du développement.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pied de page -->
+    <footer>
+        <p>&copy; 2026 - Antoine BADEDJI. Tous droits réservés. Conçu pour l'évaluation des compétences de BUT Informatique.</p>
+    </footer>
+
+</body>
+</html>
